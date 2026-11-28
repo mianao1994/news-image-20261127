@@ -24,6 +24,9 @@ DST = OUT_DIR / "entry.png"
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(SRC, DST)
+    if DST.stat().st_size != SRC.stat().st_size:
+        raise SystemExit("entry.png copy is incomplete")
+    print(f"wrote {DST} ({DST.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
